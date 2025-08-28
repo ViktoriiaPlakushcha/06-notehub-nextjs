@@ -37,7 +37,7 @@ async function fetchNotes({ query, currentPage, tag}: FetchNotesProps): Promise<
 }
 
 async function deleteNote(id: string): Promise<Note> {
-    const deleteResponse = await axios.delete(`https://notehub-public.goit.study/api/notes/${id}`, {
+    const deleteResponse = await axios.delete<Note>(`https://notehub-public.goit.study/api/notes/${id}`, {
         headers: {
             Authorization: `Bearer ${myKey}`
         }
@@ -46,7 +46,7 @@ async function deleteNote(id: string): Promise<Note> {
 }
 
 async function createNote(newNote: NewNote): Promise<Note> {
-    const createResponse = await axios.post('https://notehub-public.goit.study/api/notes', newNote, {
+    const createResponse = await axios.post<Note>('https://notehub-public.goit.study/api/notes', newNote, {
         headers: {
             Authorization: `Bearer ${myKey}`
         }
@@ -55,7 +55,7 @@ async function createNote(newNote: NewNote): Promise<Note> {
 }
 
 async function fetchNoteById({ id }: FetchNoteByIdProps): Promise<Note> {
-    const resp = await axios.get(`https://notehub-public.goit.study/api/notes/${id}`, {
+    const resp = await axios.get<Note>(`https://notehub-public.goit.study/api/notes/${id}`, {
         headers: {
             Authorization: `Bearer ${myKey}`
         }

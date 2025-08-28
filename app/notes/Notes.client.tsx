@@ -8,7 +8,7 @@ import NoteList from "@/components/NoteList/NoteList";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Pagination from "@/components/Pagination/Pagination";
 import Modal from "@/components/Modal/Modal";
-import NoteForm from "@/components/NoteForm/NoteFrom";
+import NoteForm from "@/components/NoteForm/NoteForm";
 
 function NotesClient() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -34,9 +34,11 @@ function NotesClient() {
 
   const handleOpen = () => {
     setIsModalOpen(true);
+    document.body.style.overflow = "hidden";
   };
   const handleClose = () => {
     setIsModalOpen(false);
+    document.body.style.overflow = "";
   };
 
   const updateSearchQuery = useDebouncedCallback((value: string) => {
